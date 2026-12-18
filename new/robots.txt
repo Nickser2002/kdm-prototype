@@ -1,4 +1,7 @@
 User-agent: *
 Disallow: /data/
 Disallow: /send.php
-Sitemap: https://new.mebel41.ru/sitemap.xml
+Disallow: /config.php
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid
+
+Sitemap: https://kuhni41.ru/sitemap.xml

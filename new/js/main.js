@@ -1,3 +1,4 @@
+var DIM={"factory": [1024, 1024], "step4": [1499, 1049], "step2": [1495, 1052], "gal-5": [1122, 1402], "gal-4": [1080, 1350], "quiz-bg": [1448, 1086], "gal-2b": [1122, 1402], "step3": [1499, 1049], "k-island": [1080, 1350], "gal-2a": [1448, 1086], "k-showcase": [1122, 1402], "hero": [1448, 1086], "tip3": [1500, 844], "render3d": [1500, 845], "tip2": [1500, 844], "k-marble": [1080, 1350], "award": [1448, 1086], "k-wood-hood": [1121, 1403], "cabinet": [1122, 720], "des-daniil": [600, 900], "des-dmitry": [600, 900], "step1": [1499, 1049], "k-white": [1089, 1445], "k-woodstone": [1122, 1402], "tip1": [1500, 844], "step5": [1499, 1049]};function wh(n){var d=DIM[n];return d?' width="'+d[0]+'" height="'+d[1]+'"':''}
 (function(){
 "use strict";
 var CFG=window.KDM||{};
@@ -137,14 +138,14 @@ function base(extra){
 var cur=0;
 function renderProj(k){
   cur=(k+PR.length)%PR.length;var p=PR[cur];
-  $('#pImg').src='img/'+p.img+'.jpg';$('#pImg').alt=p.title;
+  $('#pImg').src='img/'+p.img+'.webp';$('#pImg').alt=p.title;
   $('#pTag span').textContent=p.tag;$('#pTitle').textContent=p.title;
   $('#pArea').textContent='S = '+p.area+' м²';
   $('#pCnt').textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+PR.length).slice(-2);
   $$('.thumb').forEach(function(t,j){t.classList.toggle('on',j===cur)});
 }
 (function(){
-  $('#pList').innerHTML=PR.map(function(p,j){return '<button class="thumb" data-i="'+j+'"><img src="img/'+p.img+'.jpg" alt="" loading="lazy"><span>'+esc(p.title)+'</span></button>'}).join('');
+  $('#pList').innerHTML=PR.map(function(p,j){return '<button class="thumb" data-i="'+j+'"><img src="img/'+p.img+'.webp"'+wh(p.img)+' alt="" loading="lazy"><span role="heading" aria-level="3">'+esc(p.title)+'</span></button>'}).join('');
   $$('.thumb').forEach(function(t){t.addEventListener('click',function(){renderProj(+t.dataset.i)})});
   $('#pMore').addEventListener('click',function(){renderProj(cur+1)});
   $('#pOpen').addEventListener('click',function(){openModal(PR[cur].id)});
@@ -156,15 +157,15 @@ function renderProj(k){
   var rows=$('#rows'),h='';
   STEPS.forEach(function(s,j){
     var n=('0'+(j+1)).slice(-2);
-    h+='<div class="row" data-i="'+j+'" tabindex="0" role="button"><span class="n label">'+n+'</span><span class="t">'+esc(s.t)+'</span><span class="d spec">'+ic('calendar_month')+esc(s.d)+'</span><span class="pm">'+ic('add')+'</span></div>';
-    h+='<div class="acc" data-i="'+j+'"><div class="dd spec">'+ic('calendar_month')+esc(s.d)+'</div><div class="tx"><span class="label">Тревожит</span><p>'+esc(s.a)+'</p><span class="label">Что делаем</span><p>'+esc(s.b)+'</p></div><div class="im"><img src="img/'+s.img+'.jpg" alt="" loading="lazy"></div></div>';
+    h+='<div class="row" data-i="'+j+'" tabindex="0" role="button"><span class="n label">'+n+'</span><h3 class="t">'+esc(s.t)+'</h3><span class="d spec">'+ic('calendar_month')+esc(s.d)+'</span><span class="pm">'+ic('add')+'</span></div>';
+    h+='<div class="acc" data-i="'+j+'"><div class="dd spec">'+ic('calendar_month')+esc(s.d)+'</div><div class="tx"><span class="label">Тревожит</span><p>'+esc(s.a)+'</p><span class="label">Что делаем</span><p>'+esc(s.b)+'</p></div><div class="im"><img src="img/'+s.img+'.webp"'+wh(s.img)+' alt="" loading="lazy"></div></div>';
   });
   h+='<div class="panel" id="panel"><div class="panel-t"><span class="label">Тревожит</span><p id="pa"></p><span class="label">Что делаем</span><p id="pb"></p></div><div class="panel-i"><img id="pi" src="" alt=""></div></div>';
   rows.innerHTML=h;
   var act=0;
   function setDesk(k){
     act=k;var s=STEPS[k];
-    $('#pa').textContent=s.a;$('#pb').textContent=s.b;$('#pi').src='img/'+s.img+'.jpg';$('#pi').alt=s.t;
+    $('#pa').textContent=s.a;$('#pb').textContent=s.b;$('#pi').src='img/'+s.img+'.webp';$('#pi').alt=s.t;
     $$('.row',rows).forEach(function(r,j){r.classList.toggle('on',j===k)});
   }
   function toggleAcc(k){
@@ -187,8 +188,8 @@ function renderProj(k){
   var h='';
   Object.keys(DES).forEach(function(k){
     var d=DES[k];
-    h+='<article class="des"><div class="des-top"><div class="p"><img src="img/'+d.img+'.jpg" alt="'+esc(d.name)+'" loading="lazy"><div><h3>'+esc(d.name).replace(' ','<br>')+'</h3><small>'+esc(d.role)+'</small></div></div><p class="about">'+esc(d.about)+'</p></div><div class="des-p">';
-    d.pr.forEach(function(id){var p=PR[id-1];h+='<button class="dp" data-open="'+id+'"><img src="img/'+p.img+'.jpg" alt="" loading="lazy"><div><b>'+esc(p.title)+'</b><span class="spec">S = '+p.area+' м²</span></div></button>'});
+    h+='<article class="des"><div class="des-top"><div class="p"><img src="img/'+d.img+'.webp"'+wh(d.img)+' alt="'+esc(d.name)+'" loading="lazy"><div><h3>'+esc(d.name).replace(' ','<br>')+'</h3><small>'+esc(d.role)+'</small></div></div><p class="about">'+esc(d.about)+'</p></div><div class="des-p">';
+    d.pr.forEach(function(id){var p=PR[id-1];h+='<button class="dp" data-open="'+id+'"><img src="img/'+p.img+'.webp"'+wh(p.img)+' alt="" loading="lazy"><div><b>'+esc(p.title)+'</b><span class="spec">S = '+p.area+' м²</span></div></button>'});
     h+='</div><a class="btn btn-o" href="#contacts" data-ym="designer_visit">Запланировать визит '+ic('arrow_outward')+'</a></article>';
   });
   $('#desSl').innerHTML=h;
@@ -201,15 +202,15 @@ function openModal(id){
   var p=PR[id-1],d=DES[p.des],g=0;
   lastFocus=document.activeElement;
   var h='<div class="mbox"><div class="m-top"><span class="tag">'+ic('subdirectory_arrow_right')+'<span>'+esc(p.tag)+'</span></span><button class="m-x" data-mclose aria-label="Закрыть">'+ic('close')+'</button></div><div class="m-b"><h2>'+esc(p.title)+'</h2><div class="m-spec spec"><span>S = '+p.area+' м²</span></div><div class="spec" style="font-size:12px">75 000 руб. / пог. м</div>';
-  h+='<div class="m-des"><img src="img/'+d.img+'.jpg" alt="'+esc(d.name)+'"><div><small>Дизайнер проекта</small><b>'+esc(d.name).replace(' ','<br>')+'</b></div><p>'+esc(d.about)+'</p></div>';
+  h+='<div class="m-des"><img src="img/'+d.img+'.webp"'+wh(d.img)+' alt="'+esc(d.name)+'"><div><small>Дизайнер проекта</small><b>'+esc(d.name).replace(' ','<br>')+'</b></div><p>'+esc(d.about)+'</p></div>';
   if(p.render){
-    h+='<div class="cmp-l"><span>3D-проект</span><span>Готовая кухня</span></div><div class="cmp" id="cmp"><img src="img/'+p.img+'.jpg" alt="Готовая кухня"><img class="a" src="img/'+p.render+'.jpg" alt="3D-проект"><div class="hd" id="cmpH"><span>'+ic('code')+'</span></div></div>';
+    h+='<div class="cmp-l"><span>3D-проект</span><span>Готовая кухня</span></div><div class="cmp" id="cmp"><img src="img/'+p.img+'.webp"'+wh(p.img)+' alt="Готовая кухня"><img class="a" src="img/'+p.render+'.webp"'+wh(p.render)+' alt="3D-проект"><div class="hd" id="cmpH"><span>'+ic('code')+'</span></div></div>';
   }
   h+='<div class="m-txt"><div><h4>Кто пришёл</h4><p>'+esc(p.who)+'</p></div><div><h4>Что хотели</h4><p>'+esc(p.want)+'</p></div><div><h4>Какие были сложности</h4><p>'+esc(p.hard)+'</p></div><div><h4>Что получилось</h4><p>'+esc(p.res)+'</p></div></div>';
-  h+='<div class="m-gal"><div class="m-gal-v"><img id="gImg" src="img/'+p.gal[0]+'.jpg" alt="'+esc(p.title)+'"></div><div class="m-gal-c"><span class="label" id="gCnt"></span><div class="arrows"><button data-g="-1" aria-label="Назад">'+ic('arrow_back')+'</button><button data-g="1" aria-label="Вперёд">'+ic('arrow_forward')+'</button></div></div></div></div>';
+  h+='<div class="m-gal"><div class="m-gal-v"><img id="gImg" src="img/'+p.gal[0]+'.webp"'+wh(p.gal[0])+' alt="'+esc(p.title)+'"></div><div class="m-gal-c"><span class="label" id="gCnt"></span><div class="arrows"><button data-g="-1" aria-label="Назад">'+ic('arrow_back')+'</button><button data-g="1" aria-label="Вперёд">'+ic('arrow_forward')+'</button></div></div></div></div>';
   h+='<div class="m-foot"><a class="btn btn-o" href="#contacts" data-mclose>Записаться к дизайнеру '+ic('arrow_outward')+'</a><a class="btn btn-c" href="#quiz" data-mclose data-ym="project_want">Хочу такую же '+ic('arrow_outward')+'</a></div></div>';
   modal.innerHTML=h;modal.classList.add('on');modal.scrollTop=0;document.body.classList.add('lock');
-  function gal(){$('#gImg').src='img/'+p.gal[g]+'.jpg';$('#gCnt').textContent=('0'+(g+1)).slice(-2)+' / '+('0'+p.gal.length).slice(-2)}
+  function gal(){$('#gImg').src='img/'+p.gal[g]+'.webp';$('#gCnt').textContent=('0'+(g+1)).slice(-2)+' / '+('0'+p.gal.length).slice(-2)}
   gal();
   $$('[data-g]',modal).forEach(function(b){b.addEventListener('click',function(){g=(g+(+b.dataset.g)+p.gal.length)%p.gal.length;gal()})});
   $$('[data-mclose]',modal).forEach(function(b){b.addEventListener('click',closeModal)});
@@ -377,7 +378,7 @@ function formGuard(extra){
   $('#ckSettings').addEventListener('click',function(e){e.preventDefault();show()});
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="tel:"]');if(a)goal('phone_click');
-    var m=e.target.closest('a[href*="wa.me"],a[href*="t.me"],a[href*="vk.com"]');if(m)goal('messenger_click');
+    var m=e.target.closest('a[href*="wa.me"],a[href*="t.me"],a[href*="vk.com"],a[href*="max.ru"]');if(m){goal('messenger_click');var u=m.href;goal(u.indexOf('wa.me')>-1?'whatsapp_click':u.indexOf('t.me')>-1?'telegram_click':u.indexOf('max.ru')>-1?'max_click':'vk_click')}
     var d=e.target.closest('[data-ym]');if(d)goal(d.dataset.ym);
   });
 })();
