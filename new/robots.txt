@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /data/
+Disallow: /send.php
+Sitemap: https://new.mebel41.ru/sitemap.xml
