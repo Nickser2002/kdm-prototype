@@ -17,7 +17,7 @@ var PR=[
   who:'Семья с двумя детьми в новостройке — хотели тёплую кухню без визуального шума и лишних ручек.',
   want:'Много закрытого хранения, встроенную технику в пенал и прочную светлую столешницу с подсветкой.',
   hard:'Угловой короб вентиляции и перепад стены 18 мм — замерщик снял точный профиль, фасады подогнали в миллиметр.',
-  res:'Угловая кухня в шпоне ореха и матовом беже со скрытыми профилями. Сдали точно в срок — за 38 дней.',
+  res:'Угловая кухня в шпоне ореха и матовом беже со скрытыми профилями.',
   render:'render3d',gal:['k-showcase','k-woodstone']},
  {id:2,tag:'Угловая',title:'Кухня с витриной и барной зоной',area:'11,2',days:35,img:'hero',des:'dmitry',
   who:'Молодая пара после капитального ремонта — нужна современная кухня с местом для завтраков и встреч.',
@@ -35,7 +35,7 @@ var PR=[
   who:'Семья в просторной квартире-студии — кухня объединена с гостиной и должна выглядеть как часть интерьера.',
   want:'Большой рабочий остров, пеналы в шпоне под потолок и выразительный фартук под натуральный камень.',
   hard:'Нужно было скрыть вытяжку и розетки без штробления несущей стены — вывели цилиндрическую вытяжку и блок розеток.',
-  res:'Лёгкая минималистичная кухня с островом и огромным объёмом хранения. Уложились в 42 дня под ключ.',
+  res:'Лёгкая минималистичная кухня с островом и огромным объёмом хранения.',
   gal:['k-island','gal-4']},
  {id:5,tag:'С островом',title:'Кухня с чёрным островом',area:'16,5',days:45,img:'k-marble',des:'daniil',
   who:'Заказчики с готовым дизайн-проектом гостиной — искали фабрику, которая реализует сложный остров без компромиссов.',
@@ -139,7 +139,7 @@ function renderProj(k){
   cur=(k+PR.length)%PR.length;var p=PR[cur];
   $('#pImg').src='img/'+p.img+'.jpg';$('#pImg').alt=p.title;
   $('#pTag span').textContent=p.tag;$('#pTitle').textContent=p.title;
-  $('#pArea').textContent='S = '+p.area+' м²';$('#pDays').textContent=p.days+' дней';
+  $('#pArea').textContent='S = '+p.area+' м²';
   $('#pCnt').textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+PR.length).slice(-2);
   $$('.thumb').forEach(function(t,j){t.classList.toggle('on',j===cur)});
 }
@@ -188,7 +188,7 @@ function renderProj(k){
   Object.keys(DES).forEach(function(k){
     var d=DES[k];
     h+='<article class="des"><div class="des-top"><div class="p"><img src="img/'+d.img+'.jpg" alt="'+esc(d.name)+'" loading="lazy"><div><h3>'+esc(d.name).replace(' ','<br>')+'</h3><small>'+esc(d.role)+'</small></div></div><p class="about">'+esc(d.about)+'</p></div><div class="des-p">';
-    d.pr.forEach(function(id){var p=PR[id-1];h+='<button class="dp" data-open="'+id+'"><img src="img/'+p.img+'.jpg" alt="" loading="lazy"><div><b>'+esc(p.title)+'</b><span class="spec">S = '+p.area+' м² &nbsp;|&nbsp; '+p.days+' дней</span></div></button>'});
+    d.pr.forEach(function(id){var p=PR[id-1];h+='<button class="dp" data-open="'+id+'"><img src="img/'+p.img+'.jpg" alt="" loading="lazy"><div><b>'+esc(p.title)+'</b><span class="spec">S = '+p.area+' м²</span></div></button>'});
     h+='</div><a class="btn btn-o" href="#contacts" data-ym="designer_visit">Запланировать визит '+ic('arrow_outward')+'</a></article>';
   });
   $('#desSl').innerHTML=h;
@@ -200,7 +200,7 @@ var modal=$('#modal'),lastFocus=null;
 function openModal(id){
   var p=PR[id-1],d=DES[p.des],g=0;
   lastFocus=document.activeElement;
-  var h='<div class="mbox"><div class="m-top"><span class="tag">'+ic('subdirectory_arrow_right')+'<span>'+esc(p.tag)+'</span></span><button class="m-x" data-mclose aria-label="Закрыть">'+ic('close')+'</button></div><div class="m-b"><h2>'+esc(p.title)+'</h2><div class="m-spec spec"><span>S = '+p.area+' м²</span><i></i><span>'+p.days+' дней</span></div><div class="spec" style="font-size:12px">75 000 руб. / пог. м</div>';
+  var h='<div class="mbox"><div class="m-top"><span class="tag">'+ic('subdirectory_arrow_right')+'<span>'+esc(p.tag)+'</span></span><button class="m-x" data-mclose aria-label="Закрыть">'+ic('close')+'</button></div><div class="m-b"><h2>'+esc(p.title)+'</h2><div class="m-spec spec"><span>S = '+p.area+' м²</span></div><div class="spec" style="font-size:12px">75 000 руб. / пог. м</div>';
   h+='<div class="m-des"><img src="img/'+d.img+'.jpg" alt="'+esc(d.name)+'"><div><small>Дизайнер проекта</small><b>'+esc(d.name).replace(' ','<br>')+'</b></div><p>'+esc(d.about)+'</p></div>';
   if(p.render){
     h+='<div class="cmp-l"><span>3D-проект</span><span>Готовая кухня</span></div><div class="cmp" id="cmp"><img src="img/'+p.img+'.jpg" alt="Готовая кухня"><img class="a" src="img/'+p.render+'.jpg" alt="3D-проект"><div class="hd" id="cmpH"><span>'+ic('code')+'</span></div></div>';
