@@ -583,3 +583,6 @@ section[id]{scroll-margin-top:72px}
 .faq-l details p{padding:0 40px 22px 0;margin:0}
 h3.t{font:inherit;margin:0}
 @media(max-width:820px){.seo-in{padding:48px 0 0}.faq-l summary{font-size:17px}}
+.more summary{cursor:pointer;list-style:none;display:inline-block;margin:4px 0 8px;font-size:16px;font-weight:500;border-bottom:1px solid var(--dark)}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{display:none}
