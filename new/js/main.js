@@ -276,7 +276,7 @@ function formGuard(extra){
     var btn=$('button[type=submit]',f);btn.disabled=true;
     send(base({type:'lead_form',name:f.name.value.trim(),phone:f.phone.value,method:method,consent:true,hp:f.website.value}))
     .then(function(){goal('lead_form');f.style.display='none';$('#fOk').style.display='block'})
-    .catch(function(){err.textContent='Не получилось отправить. Позвоните нам: +7 (924) 585-82-62';btn.disabled=false});
+    .catch(function(){err.textContent='Не получилось отправить. Позвоните нам: +7 (924) 585-82-63';btn.disabled=false});
   });
 })();
 
@@ -343,7 +343,7 @@ function formGuard(extra){
     var btn=$('button[type=submit]',body);btn.disabled=true;
     send(base({type:'quiz_lead',phone:ph.value,method:method,consent:true,answers:ans,hp:$('#qHp').value}))
     .then(function(j){leadId=j.id||null;goal('quiz_lead');go(3)})
-    .catch(function(){err.textContent='Не получилось отправить. Позвоните нам: +7 (924) 585-82-62';btn.disabled=false});
+    .catch(function(){err.textContent='Не получилось отправить. Позвоните нам: +7 (924) 585-82-63';btn.disabled=false});
   });
   function finish(){
     var btns=$$('button',body);btns.forEach(function(b){b.disabled=true});
